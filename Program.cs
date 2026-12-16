@@ -69,19 +69,14 @@ class Program
                 MinimaxAI currentAI =
                     currentPlayer == 'X' ? aiX : aiO;
 
-                Console.WriteLine(
-                    $"AI Player {currentPlayer} is thinking...");
+                Console.WriteLine($"AI Player {currentPlayer} is thinking...");
                 
                 if (mode == 3)
                 {
                     Thread.Sleep(1000);
                 }
 
-                column = currentAI.ChooseMove(
-                    board,
-                    currentPlayer,
-                    opponentPiece,
-                    searchDepth);
+                column = currentAI.ChooseMove(board, currentPlayer, opponentPiece, searchDepth, HeuristicType.H4);
 
                 if (column == -1)
                 {
@@ -89,13 +84,11 @@ class Program
                     break;
                 }
 
-                Console.WriteLine(
-                    $"AI Player {currentPlayer} chooses column {column + 1}.");
+                Console.WriteLine($"AI Player {currentPlayer} chooses column {column + 1}.");
             }
             else
             {
-                Console.WriteLine(
-                    $"Player {currentPlayer}'s turn.");
+                Console.WriteLine($"Player {currentPlayer}'s turn.");
 
                 Console.Write("Choose a column (1-7): ");
 
@@ -113,10 +106,7 @@ class Program
             }
 
 
-            if (!board.TryDropPiece(
-                column,
-                currentPlayer,
-                out int row))
+            if (!board.TryDropPiece(column, currentPlayer, out int row))
             {
                 Console.WriteLine(
                     "Invalid move! Try another column.");
@@ -125,15 +115,11 @@ class Program
             }
 
 
-            if (board.IsWinningMove(
-                row,
-                column,
-                currentPlayer))
+            if (board.IsWinningMove(row, column, currentPlayer))
             {
                 board.PrintBoard();
 
-                Console.WriteLine(
-                    $"Player {currentPlayer} wins!");
+                Console.WriteLine($"Player {currentPlayer} wins!");
 
                 break;
             }
@@ -149,8 +135,7 @@ class Program
             }
 
 
-            currentPlayer =
-                currentPlayer == 'X' ? 'O' : 'X';
+            currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
         }
 
         Console.WriteLine("\nGame Over!");

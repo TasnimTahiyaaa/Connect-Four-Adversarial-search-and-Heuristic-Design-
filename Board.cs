@@ -89,10 +89,10 @@ public class Board
     {
         int[,] directions =
         {
-        { 0, 1 },   // Horizontal
-        { 1, 0 },   // Vertical
-        { 1, 1 },   // Diagonal
-        { 1, -1 }   // Other diagonal
+        { 0, 1 },   
+        { 1, 0 },   
+        { 1, 1 },   
+        { 1, -1 }   
     };
 
         for (int i = 0; i < directions.GetLength(0); i++)
@@ -102,11 +102,9 @@ public class Board
 
             int count = 1;
 
-            count += CountDirection(
-                row, col, rowDirection, colDirection, piece);
+            count += CountDirection(row, col, rowDirection, colDirection, piece);
 
-            count += CountDirection(
-                row, col, -rowDirection, -colDirection, piece);
+            count += CountDirection(row, col, -rowDirection, -colDirection, piece);
 
             if (count >= 4)
             {
@@ -117,22 +115,14 @@ public class Board
         return false;
     }
 
-    private int CountDirection(
-        int row, int col,
-        int rowDirection, int colDirection,
-        char piece)
+    private int CountDirection(int row, int col, int rowDirection, int colDirection, char piece)
     {
         int count = 0;
 
         int currentRow = row + rowDirection;
         int currentCol = col + colDirection;
 
-        while (
-            currentRow >= 0 &&
-            currentRow < Rows &&
-            currentCol >= 0 &&
-            currentCol < Columns &&
-            grid[currentRow, currentCol] == piece)
+        while (currentRow >= 0 && currentRow < Rows && currentCol >= 0 && currentCol < Columns && grid[currentRow, currentCol] == piece)
         {
             count++;
 
