@@ -1,36 +1,59 @@
-﻿using System.Threading;
+﻿
+using System.Threading;
 using System;
 
 class Program
 {
     static void Main()
     {
-        Console.WriteLine("================================");
-        Console.WriteLine("       CONNECT FOUR");
-        Console.WriteLine("================================");
-
-        Console.WriteLine();
-        Console.WriteLine("Select Game Mode:");
-        Console.WriteLine("1. Human vs Human");
-        Console.WriteLine("2. Human vs AI");
-        Console.WriteLine("3. AI vs AI");
-
-        int mode;
-
         while (true)
         {
-            Console.Write("\nEnter your choice (1-3): ");
+            Console.WriteLine("\n================================");
+            Console.WriteLine("       CONNECT FOUR");
+            Console.WriteLine("================================");
 
-            if (int.TryParse(Console.ReadLine(), out mode)
-                && mode >= 1 && mode <= 3)
+            Console.WriteLine();
+            Console.WriteLine("Select an Option:");
+            Console.WriteLine("1. Human vs Human");
+            Console.WriteLine("2. Human vs AI");
+            Console.WriteLine("3. AI vs AI");
+            Console.WriteLine("4. Run AI Heuristic Experiments");
+            Console.WriteLine("5. Exit");
+
+            int choice;
+
+            while (true)
             {
-                break;
+                Console.Write("\nEnter your choice (1-5): ");
+
+                if (int.TryParse(Console.ReadLine(), out choice)
+                    && choice >= 1 && choice <= 5)
+                {
+                    break;
+                }
+
+                Console.WriteLine("Invalid choice. Please enter a number between 1 and 5.");
             }
 
-            Console.WriteLine("Invalid choice. Please enter 1, 2, or 3.");
-        }
+            if (choice == 5)
+            {
+                Console.WriteLine("\nThank you for playing Connect Four!");
+                break;
+            }
+            else if (choice == 4)
+            {
+                ExperimentRunner experiment = new ExperimentRunner();
 
-        PlayGame(mode);
+                experiment.RunExperiments();
+            }
+            else
+            {
+                PlayGame(choice);
+            }
+
+            Console.WriteLine("\nPress Enter to return to the main menu...");
+            Console.ReadLine();
+        }
     }
 
 
@@ -55,22 +78,18 @@ class Program
                 break;
             }
 
-            char opponentPiece =
-                currentPlayer == 'X' ? 'O' : 'X';
+            char opponentPiece = currentPlayer == 'X' ? 'O' : 'X';
 
-            bool isAI =
-                mode == 3 ||
-                (mode == 2 && currentPlayer == 'O');
+            bool isAI = mode == 3 || (mode == 2 && currentPlayer == 'O');
 
             int column;
 
             if (isAI)
             {
-                MinimaxAI currentAI =
-                    currentPlayer == 'X' ? aiX : aiO;
+                MinimaxAI currentAI = currentPlayer == 'X' ? aiX : aiO;
 
                 Console.WriteLine($"AI Player {currentPlayer} is thinking...");
-                
+
                 if (mode == 3)
                 {
                     Thread.Sleep(1000);
@@ -96,9 +115,7 @@ class Program
 
                 if (!int.TryParse(input, out int userColumn))
                 {
-                    Console.WriteLine(
-                        "Invalid input. Enter a number.");
-
+                    Console.WriteLine("Invalid input. Enter a number.");
                     continue;
                 }
 
@@ -108,9 +125,7 @@ class Program
 
             if (!board.TryDropPiece(column, currentPlayer, out int row))
             {
-                Console.WriteLine(
-                    "Invalid move! Try another column.");
-
+                Console.WriteLine("Invalid move! Try another column.");
                 continue;
             }
 

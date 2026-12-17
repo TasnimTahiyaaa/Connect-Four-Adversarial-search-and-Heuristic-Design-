@@ -11,8 +11,7 @@ public enum HeuristicType
 }
 public class MinimaxAI
 {
-    private readonly Random random = new Random();
-
+    private static readonly Random random = new Random();
     private int EvaluateBoard(Board board, char aiPiece, char opponentPiece, HeuristicType heuristic)
     {
         switch(heuristic)
