@@ -7,7 +7,7 @@ using System.Globalization;
 
 public class ExperimentRunner
 {
-    private const int GamesPerMatchup = 2;
+    private const int GamesPerMatchup = 100;
     private const int SearchDepth = 4;
 
     private readonly HeuristicType[] heuristics =
@@ -121,7 +121,9 @@ public class ExperimentRunner
 
         int completedGames = 0;
 
-        int totalGames = 600;
+        int totalMatchups = heuristics.Length * (heuristics.Length - 1) / 2;
+
+        int totalGames = GamesPerMatchup * totalMatchups;
 
         for (int i = 0; i < heuristics.Length; i++)
         {
@@ -241,8 +243,14 @@ public class ExperimentRunner
     public void RunExperiments()
     {
         Console.WriteLine("\nStarting Connect Four AI Tournament...");
-        Console.WriteLine("Total games: 600");
-        Console.WriteLine("Search depth: 4");
+        int totalMatchups = heuristics.Length * (heuristics.Length - 1) / 2;
+
+        int totalGames = GamesPerMatchup * totalMatchups;
+
+        Console.WriteLine($"Total matchups: {totalMatchups}");
+        Console.WriteLine($"Games per matchup: {GamesPerMatchup}");
+        Console.WriteLine($"Total games: {totalGames}");
+        Console.WriteLine($"Search depth: {SearchDepth}");
 
         List<MatchResult> results = RunTournament();
 

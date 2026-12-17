@@ -4,6 +4,9 @@ using System;
 
 class Program
 {
+    static int[] humanWins = new int[4];
+    static int[] aiWins = new int[4];
+    static int[] draws = new int[4];
     static void Main()
     {
         while (true)
@@ -46,9 +49,32 @@ class Program
 
                 experiment.RunExperiments();
             }
+            else if (choice == 2)
+            {
+                HeuristicType selectedHeuristic = SelectHeuristic();
+
+                char result = PlayGame(2, selectedHeuristic);
+
+                int index = (int)selectedHeuristic;
+
+                if (result == 'X')
+                {
+                    humanWins[index]++;
+                }
+                else if (result == 'O')
+                {
+                    aiWins[index]++;
+                }
+                else
+                {
+                    draws[index]++;
+                }
+
+                DisplayHumanVsAIResults();
+            }
             else
             {
-                PlayGame(choice);
+                PlayGame(choice, HeuristicType.H4);
             }
 
             Console.WriteLine("\nPress Enter to return to the main menu...");
@@ -57,7 +83,7 @@ class Program
     }
 
 
-    static void PlayGame(int mode)
+    static char PlayGame(int mode, HeuristicType selectedHeuristic)
     {
         Board board = new Board();
 
@@ -75,7 +101,7 @@ class Program
             if (board.IsDraw())
             {
                 Console.WriteLine("The game is a draw!");
-                break;
+                return 'D';
             }
 
             char opponentPiece = currentPlayer == 'X' ? 'O' : 'X';
@@ -95,12 +121,13 @@ class Program
                     Thread.Sleep(1000);
                 }
 
-                column = currentAI.ChooseMove(board, currentPlayer, opponentPiece, searchDepth, HeuristicType.H4);
+                HeuristicType currentHeuristic = mode == 2 ? selectedHeuristic : HeuristicType.H4;
 
+                column = currentAI.ChooseMove(board, currentPlayer, opponentPiece, searchDepth, currentHeuristic);
                 if (column == -1)
                 {
                     Console.WriteLine("The game is a draw!");
-                    break;
+                    return 'D';
                 }
 
                 Console.WriteLine($"AI Player {currentPlayer} chooses column {column + 1}.");
@@ -134,9 +161,23 @@ class Program
             {
                 board.PrintBoard();
 
-                Console.WriteLine($"Player {currentPlayer} wins!");
+                if (mode == 2)
+                {
+                    if (currentPlayer == 'X')
+                    {
+                        Console.WriteLine("Human wins!");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"AI using {selectedHeuristic} wins!");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine($"Player {currentPlayer} wins!");
+                }
 
-                break;
+                return currentPlayer;
             }
 
 
@@ -146,7 +187,7 @@ class Program
 
                 Console.WriteLine("The game is a draw!");
 
-                break;
+                return 'D';
             }
 
 
@@ -154,5 +195,52 @@ class Program
         }
 
         Console.WriteLine("\nGame Over!");
+        return 'D';
+    }
+
+    static HeuristicType SelectHeuristic()
+    {
+        Console.WriteLine("\nSelect AI Heuristic:");
+        Console.WriteLine("1. H1 - Center Preference");
+        Console.WriteLine("2. H2 - Basic Pattern Evaluation");
+        Console.WriteLine("3. H3 - Gravity-Aware Evaluation");
+        Console.WriteLine("4. H4 - Combined Heuristic");
+
+        int choice;
+
+        while (true)
+        {
+            Console.Write("\nChoose heuristic (1-4): ");
+
+            if (int.TryParse(Console.ReadLine(), out choice) && choice >= 1 && choice <= 4)
+            {
+                return (HeuristicType)(choice - 1);
+            }
+
+            Console.WriteLine("Invalid choice. Please enter 1, 2, 3, or 4.");
+        }
+    }
+
+    static void DisplayHumanVsAIResults()
+    {
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("       HUMAN VS AI RESULTS");
+        Console.WriteLine("========================================");
+
+        for (int i = 0; i < 4; i++)
+        {
+            HeuristicType heuristic = (HeuristicType)i;
+
+            Console.WriteLine($"\nAgainst {heuristic}:");
+            Console.WriteLine($"Human Wins: {humanWins[i]}");
+            Console.WriteLine($"AI Wins: {aiWins[i]}");
+            Console.WriteLine($"Draws: {draws[i]}");
+
+            int totalGames = humanWins[i] + aiWins[i] + draws[i];
+
+            Console.WriteLine($"Total Games: {totalGames}");
+        }
+
+        Console.WriteLine("\n========================================");
     }
 }
